@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="News">
+  <rect width="640" height="480" fill="#e0edff"/>
+  <rect x="160" y="110" width="320" height="260" rx="12" fill="#fff" stroke="#339ffd" stroke-width="8"/>
+  <path d="M200 155h240M200 195h240M200 235h95M200 275h95M200 315h240" fill="none" stroke="#339ffd" stroke-width="12"/>
+  <rect x="330" y="225" width="110" height="60" rx="4" fill="#e0edff"/>
+</svg>
