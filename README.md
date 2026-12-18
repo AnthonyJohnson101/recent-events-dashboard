@@ -42,6 +42,6 @@ APIs used:
 
 - Stocks: https://polygon.io/
 - Word of the day: https://www.wordnik.com/
-- Weather: https://openweathermap.org/
-- News Articles: https://gnews.io/
+- Weather and city search: https://open-meteo.com/ (no API key required for this noncommercial dashboard)
+- News: BBC News US & Canada RSS, with NPR News as a fallback, converted for browser access by https://rss2json.com/ (no API key required for basic requests)
 - Geolocation API: browser based

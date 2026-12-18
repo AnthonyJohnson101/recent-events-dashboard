@@ -1,7 +1,21 @@
 // stocks API key ZIxeNYptpyEx7ttuoFfptrcihI53Y_lo
-// news API key 82561c971d50430187557fc656da806a
-// weather API key 536f859786a518738a9b20276be37ff1
 // word of the day API key 3f822b6b-4ac4-4981-8976-890864d87cb8
+
+function savedStock(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveStock(key, ticker) {
+  try {
+    localStorage.setItem(key, ticker);
+  } catch {
+    // Stock prices can still display when browser storage is unavailable.
+  }
+}
 
 //Stock API setup
 function aaplStockData() {
@@ -85,12 +99,12 @@ function getStockData1(ticker) {
 
         yourClose1.textContent = "Close: " + "$" + data.results[0].c;
 
-        localStorage.setItem("stock1", data.ticker);
+        saveStock("stock1", data.ticker);
       }
     });
 }
 
-let ticker1 = localStorage.getItem("stock1");
+let ticker1 = savedStock("stock1");
 if (ticker1 != null) {
   getStockData1(ticker1);
 }
@@ -131,12 +145,12 @@ function getStockData2(ticker) {
 
         yourClose2.textContent = "Close: " + "$" + data.results[0].c;
 
-        localStorage.setItem("stock2", data.ticker);
+        saveStock("stock2", data.ticker);
       }
     });
 }
 
-let ticker2 = localStorage.getItem("stock2");
+let ticker2 = savedStock("stock2");
 if (ticker2 != null) {
   getStockData2(ticker2);
 }
@@ -176,93 +190,14 @@ function getStockData3(ticker) {
 
         yourClose3.textContent = "Close: " + "$" + data.results[0].c;
 
-        localStorage.setItem("stock3", data.ticker);
+        saveStock("stock3", data.ticker);
       }
     });
 }
-let ticker3 = localStorage.getItem("stock3");
+let ticker3 = savedStock("stock3");
 if (ticker3 != null) {
   getStockData3(ticker3);
 }
-
-//News API setup
-
-//set to selectors
-let thumbnail1 = document.querySelector("#thumbnail1");
-let title1 = document.querySelector("#title1");
-let articleUrl1 = document.querySelector("#articleUrl1");
-
-let thumbnail2 = document.querySelector("#thumbnail2");
-let title2 = document.querySelector("#title2");
-let articleUrl2 = document.querySelector("#articleUrl2");
-
-let thumbnail3 = document.querySelector("#thumbnail3");
-let title3 = document.querySelector("#title3");
-let articleUrl3 = document.querySelector("#articleUrl3");
-
-function getNewsData() {
-  let newsUrl = `https://gnews.io/api/v4/top-headlines?token=c0ce1376fc76d20830d8473d38ce3ea9&topic=breaking-news&country=us`;
-  fetch(newsUrl)
-    .then(function (response) {
-      return response.json();
-    })
-
-    .then(function (data) {
-      console.log(data);
-
-      thumbnail1.src = data.articles[0].image;
-      title1.textContent = data.articles[0].title;
-      articleUrl1.href = data.articles[0].url;
-
-      thumbnail2.src = data.articles[1].image;
-      title2.textContent = data.articles[1].title;
-      articleUrl2.href = data.articles[1].url;
-
-      thumbnail3.src = data.articles[2].image;
-      title3.textContent = data.articles[2].title;
-      articleUrl3.href = data.articles[2].url;
-    });
-}
-
-getNewsData();
-
-//weather API setup
-let temp = document.querySelector("#temp");
-let feelsLike = document.querySelector("#feelsLike");
-let tempMin = document.querySelector("#tempMin");
-let tempMax = document.querySelector("#tempMax");
-let weatherIcon = document.querySelector("#weatherIcon");
-let weatherLocation = document.querySelector("#current-weather");
-const successCallback = (position) => {
-  console.log(position);
-
-  let lat = position.coords.latitude;
-  let lon = position.coords.longitude;
-
-  let weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=536f859786a518738a9b20276be37ff1&units=imperial`;
-
-  fetch(weatherUrl)
-    .then(function (response) {
-      return response.json();
-    })
-
-    .then(function (data) {
-      console.log(data);
-      weatherLocation.textContent = "Current Weather for " + data.name;
-      temp.textContent = data.main.temp + "°F";
-      feelsLike.textContent = data.main.feels_like + "°F";
-      tempMin.textContent = data.main.temp_min + "°F";
-      tempMax.textContent = data.main.temp_max + "°F";
-      weatherIcon.src =
-        "https://openweathermap.org/img/wn/" + data.weather[0].icon + ".png";
-    });
-};
-
-const errorCallback = (error) => {
-  console.log(error);
-};
-
-navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
 
 //dictionary API setup
 
