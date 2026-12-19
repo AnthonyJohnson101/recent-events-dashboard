@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const STOCK_API_KEY = "ZIxeNYptpyEx7ttuoFfptrcihI53Y_lo";
-  const WORD_API_KEY = "zzy79quh09ugrg1shgdd2vkt6snleh2tr68h1qp7dma0h9qdy";
+  const STOCK_API_KEY = process.env.STOCK_API_KEY;
+  const WORD_API_KEY = process.env.WORD_API_KEY;
   const money = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
