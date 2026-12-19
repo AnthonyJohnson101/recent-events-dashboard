@@ -1,355 +1,848 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A little clarity for your day. Headlines, weather, your market snapshot, and a fresh word in one place."
     />
-    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Day2Day — Your day, in focus.</title>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("day2day.theme") === "dark" ? "dark" : "light";
+      } catch {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./assets/style.css" />
-    <title>Day2Day</title>
+    <script src="./assets/script.js" defer></script>
+    <script src="./assets/dashboard-widgets.js" defer></script>
   </head>
-
   <body>
-    <header>
-      <!-- our logo -->
-      <h1 class="pl-4"><strong>Day</strong>2<strong>Day</strong></h1>
-      <nav class="navbar">
-        <li><a href="#tech-stocks">Tech Stocks</a></li>
-        <li><a href="#your-stocks">Your Stocks</a></li>
-        <li><a href="#word-day">Word of the Day</a></li>
-        <li><a href="#current-weather">Current Weather</a></li>
-        <li><a href="#breaking-news">Breaking News</a></li>
-      </nav>
-    </header>
-    <!-- hero with todays day and date -->
-    <section class="hero">
-      <div class="hero-body">
-        <p class="title is-1" id="dayOfWeek"></p>
-        <p class="subtitle is-3" id="date"></p>
-      </div>
-    </section>
-
-    <!-- meat of website - "widgets" -->
-    <main>
-      <div class="container is-fluid" id="container">
-        <!-- splits webpage into 2 columns -->
-        <div class="columns">
-          <!-- start of left-hand column -->
-          <div class="column left is-4">
-            <!-- box for "Tech Stocks" -->
-            <div class="box">
-              <h2 class="subtitle is-4" id="tech-stocks">Tech Stocks</h2>
-              <div class="card mb-4 mt-0 stock-card">
-                <div class="card-content is-flex-wrap-wrap">
-                  <p class="subtitle is-4 m-0 has-text-white stockName">AAPL</p>
-                  <p class="openPrice is-size-6" id="aaplOpen"></p>
-                  <p class="closePrice is-size-6" id="aaplClose"></p>
-                </div>
-              </div>
-              <div class="card stock-card">
-                <div class="card-content is-flex-wrap-wrap">
-                  <p class="subtitle is-4 m-0 has-text-white stockName">MSFT</p>
-                  <p class="openPrice is-size-6" id="msftOpen"></p>
-                  <p class="closePrice is-size-6" id="msftClose"></p>
-                </div>
+    <a class="skip-link" href="#overview">Skip to dashboard</a>
+    <svg
+      class="icon-sprite"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.8" />
+        <rect x="14" y="3" width="7" height="7" rx="1.8" />
+        <rect x="3" y="14" width="7" height="7" rx="1.8" />
+        <rect x="14" y="14" width="7" height="7" rx="1.8" />
+      </symbol>
+      <symbol id="i-news" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="2" />
+        <path d="M8 7h8M8 11h8M8 15h3M8 18h3" />
+        <rect x="14" y="15" width="3" height="3" rx=".5" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 3v17h17M8 14l4-4 4 3 5-7M17 6h4v4" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path
+          d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1v15M6 8l3 .5M6 12l3 .5M15 8.5l3-.5M15 12.5l3-.5"
+        />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.8 13A8.5 8.5 0 0 1 11 3.2 8.5 8.5 0 1 0 20.8 13Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+        />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M7 3v4m10-4v4M3 11h18M7 15h2m4 0h2" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24">
+        <path d="M6 19h12a4 4 0 0 0 .5-8A7 7 0 0 0 5 10a4.5 4.5 0 0 0 1 9Z" />
+      </symbol>
+      <symbol id="i-cloud-sun" viewBox="0 0 24 24">
+        <path d="M3 8H1m4-5L4 2m5 1V1m4 2 1-1M3 13l-1 1" />
+        <path d="M5 11a4 4 0 1 1 7-4" />
+        <path
+          d="M8 20h11a3.5 3.5 0 0 0 0-7 5.5 5.5 0 0 0-10.5-.5A3.8 3.8 0 0 0 8 20Z"
+        />
+      </symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24">
+        <path
+          d="M6 14h12a3.5 3.5 0 0 0-.5-7 6 6 0 0 0-11.5 0 3.5 3.5 0 0 0 0 7ZM8 18l-1 3m6-3-1 3m6-3-1 3"
+        />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path
+          d="M6 13h12a3.5 3.5 0 0 0-.5-7 6 6 0 0 0-11.5 0 3.5 3.5 0 0 0 0 7ZM8 17v4m-2-2h4m6-2v4m-2-2h4"
+        />
+      </symbol>
+      <symbol id="i-fog" viewBox="0 0 24 24">
+        <path
+          d="M6 12h12a3.5 3.5 0 0 0-.5-7A6 6 0 0 0 6 5a3.5 3.5 0 0 0 0 7ZM3 16h18M5 20h14"
+        />
+      </symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24">
+        <path
+          d="M6 14a3.5 3.5 0 0 1 0-7 6 6 0 0 1 11.5 0A3.5 3.5 0 0 1 18 14M13 12l-4 6h5l-2 5"
+        />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-4 1-4-2-6-2m12 5v-3.5c0-1 .1-1.5-.5-2 3-.4 6-1.4 6-6A4.8 4.8 0 0 0 19 7c.2-1 .1-2-.4-3-1.5 0-3 1-3.5 1.4a12 12 0 0 0-6.2 0C8.4 5 6.9 4 5.4 4c-.5 1-.6 2-.4 3a4.8 4.8 0 0 0-1.5 3.5c0 4.6 3 5.6 6 6-.6.5-.5 1-.5 2V22"
+        />
+      </symbol>
+    </svg>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="Day2Day home"
+          ><span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span><span></span></span
+          ><span
+            >day<span class="brand-two">2</span>day<span class="brand-period"
+              >.</span
+            ></span
+          ></a
+        >
+        <nav class="main-nav" aria-label="Dashboard sections">
+          <a class="nav-link" href="#overview" aria-current="page"
+            ><svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg
+            >Overview</a
+          ><a class="nav-link" href="#breaking-news"
+            ><svg class="icon" aria-hidden="true"><use href="#i-news" /></svg
+            >Headlines</a
+          ><a class="nav-link" href="#tech-stocks"
+            ><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg
+            >Markets</a
+          >
+        </nav>
+        <div class="header-actions">
+          <span class="edition-label">THE DAILY EDITION</span
+          ><button
+            class="icon-button theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use id="themeIcon" href="#i-moon" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main id="overview" tabindex="-1">
+        <section class="welcome" aria-labelledby="greeting">
+          <div>
+            <p class="eyebrow">
+              <span class="accent-dash"></span>A LITTLE CLARITY, EVERY DAY
+            </p>
+            <h1 id="greeting">Your day, in focus<span>.</span></h1>
+            <p class="welcome-description">
+              The world moves fast. Start with what matters.
+            </p>
+          </div>
+          <div class="welcome-actions">
+            <div class="date-display">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-calendar" />
+              </svg>
+              <div>
+                <time id="date"></time
+                ><span id="localClock">Your local time</span>
               </div>
             </div>
-            <!-- box for "Your Stocks" -->
-            <div class="box">
-              <h2 class="subtitle is-4" id="your-stocks">Your Stocks</h2>
-              <div class="field is-grouped">
-                <p class="control is-expanded">
-                  <input
-                    class="input"
-                    type="text"
-                    placeholder="Enter Ticker 1"
+            <button class="primary-button" id="refreshAll" type="button">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-refresh" /></svg
+              ><span>Refresh dashboard</span>
+            </button>
+          </div>
+        </section>
+        <div class="dashboard-grid">
+          <div class="primary-column">
+            <section
+              class="panel news-panel"
+              id="newsSection"
+              aria-labelledby="breaking-news"
+              aria-busy="true"
+            >
+              <div class="section-heading">
+                <div class="section-title">
+                  <span class="section-icon blue"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-news" /></svg
+                  ></span>
+                  <div>
+                    <p class="eyebrow section-kicker">THE BIG PICTURE</p>
+                    <h2 id="breaking-news">Today's headlines</h2>
+                  </div>
+                </div>
+                <button
+                  class="icon-button"
+                  id="newsRefresh"
+                  type="button"
+                  aria-label="Refresh news"
+                  title="Refresh news"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-refresh" />
+                  </svg>
+                </button>
+              </div>
+              <div id="newsLoading" class="news-skeleton" aria-hidden="true">
+                <div class="skeleton-lead"><span></span><i></i><i></i></div>
+                <div class="skeleton-side"><span></span><span></span></div>
+              </div>
+              <div class="news-layout" id="newsLayout" hidden>
+                <article
+                  class="story-card story-card--lead"
+                  data-news-card
+                  hidden
+                >
+                  <a
+                    class="story-link"
+                    id="articleUrl1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div class="story-image">
+                      <img
+                        id="thumbnail1"
+                        src="./assets/images/news-placeholder.svg"
+                        alt=""
+                        width="600"
+                        height="360"
+                      /><span class="story-tag">IN THE SPOTLIGHT</span>
+                    </div>
+                    <div class="story-body">
+                      <div class="story-meta">
+                        <span class="source-dot"></span
+                        ><span id="source1"></span><time id="published1"></time>
+                      </div>
+                      <h3 id="title1"></h3>
+                      <span class="story-action"
+                        >Read the story<svg class="icon" aria-hidden="true">
+                          <use href="#i-external" /></svg
+                      ></span></div
+                  ></a>
+                </article>
+                <article
+                  class="story-card story-card--compact"
+                  data-news-card
+                  hidden
+                >
+                  <a
+                    class="story-link"
+                    id="articleUrl2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div class="story-image">
+                      <img
+                        id="thumbnail2"
+                        src="./assets/images/news-placeholder.svg"
+                        alt=""
+                        width="600"
+                        height="360"
+                      />
+                    </div>
+                    <div class="story-body">
+                      <div class="story-meta">
+                        <span class="source-dot"></span
+                        ><span id="source2"></span>
+                      </div>
+                      <h3 id="title2"></h3>
+                      <div class="compact-story-footer">
+                        <time id="published2"></time
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="#i-external" />
+                        </svg>
+                      </div></div
+                  ></a>
+                </article>
+                <article
+                  class="story-card story-card--compact"
+                  data-news-card
+                  hidden
+                >
+                  <a
+                    class="story-link"
+                    id="articleUrl3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div class="story-image">
+                      <img
+                        id="thumbnail3"
+                        src="./assets/images/news-placeholder.svg"
+                        alt=""
+                        width="600"
+                        height="360"
+                      />
+                    </div>
+                    <div class="story-body">
+                      <div class="story-meta">
+                        <span class="source-dot"></span
+                        ><span id="source3"></span>
+                      </div>
+                      <h3 id="title3"></h3>
+                      <div class="compact-story-footer">
+                        <time id="published3"></time
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="#i-external" />
+                        </svg>
+                      </div></div
+                  ></a>
+                </article>
+              </div>
+              <div class="empty-state news-empty" id="newsEmpty" hidden>
+                <span class="empty-icon"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-news" /></svg
+                ></span>
+                <h3>A quiet moment for the headlines.</h3>
+                <p>Refresh to check for the latest stories.</p>
+              </div>
+              <p
+                class="widget-status news-status"
+                id="newsStatus"
+                role="status"
+                aria-live="polite"
+              >
+                Finding your latest headlines…
+              </p>
+            </section>
+            <section class="panel market-panel" aria-labelledby="tech-stocks">
+              <div class="section-heading">
+                <div class="section-title">
+                  <span class="section-icon green"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-chart" /></svg
+                  ></span>
+                  <div>
+                    <p class="eyebrow section-kicker">
+                      A MOMENT IN THE MARKETS
+                    </p>
+                    <h2 id="tech-stocks">Market snapshot</h2>
+                  </div>
+                </div>
+                <button
+                  class="icon-button"
+                  id="marketsRefresh"
+                  type="button"
+                  aria-label="Refresh markets"
+                  title="Refresh markets"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-refresh" />
+                  </svg>
+                </button>
+              </div>
+              <div class="market-grid">
+                <article class="market-card" id="aaplCard">
+                  <div class="market-card-top">
+                    <span class="company-icon apple-letter" aria-hidden="true"
+                      >a</span
+                    >
+                    <div>
+                      <h3>AAPL</h3>
+                      <p>Apple</p>
+                    </div>
+                    <span class="stock-change" id="aaplChange" hidden></span>
+                  </div>
+                  <dl class="stock-prices">
+                    <div>
+                      <dt>OPEN</dt>
+                      <dd id="aaplOpen">—</dd>
+                    </div>
+                    <div>
+                      <dt>CLOSE</dt>
+                      <dd id="aaplClose">—</dd>
+                    </div>
+                  </dl>
+                  <p class="stock-status" id="aaplStatus" role="status">
+                    Loading previous session…
+                  </p>
+                </article>
+                <article class="market-card" id="msftCard">
+                  <div class="market-card-top">
+                    <span class="company-icon microsoft-icon" aria-hidden="true"
+                      ><i></i><i></i><i></i><i></i
+                    ></span>
+                    <div>
+                      <h3>MSFT</h3>
+                      <p>Microsoft</p>
+                    </div>
+                    <span class="stock-change" id="msftChange" hidden></span>
+                  </div>
+                  <dl class="stock-prices">
+                    <div>
+                      <dt>OPEN</dt>
+                      <dd id="msftOpen">—</dd>
+                    </div>
+                    <div>
+                      <dt>CLOSE</dt>
+                      <dd id="msftClose">—</dd>
+                    </div>
+                  </dl>
+                  <p class="stock-status" id="msftStatus" role="status">
+                    Loading previous session…
+                  </p>
+                </article>
+              </div>
+              <p class="section-note">
+                <span class="small-dot"></span>Previous trading session.
+                Percentages compare open to close.
+              </p>
+            </section>
+            <section class="word-panel" aria-labelledby="word-day">
+              <div class="word-heading">
+                <span class="word-symbol"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="#i-book" /></svg
+                ></span>
+                <h2 id="word-day">A word for your day</h2>
+                <button
+                  class="icon-button"
+                  id="wordRefresh"
+                  type="button"
+                  aria-label="Refresh word of the day"
+                  title="Refresh word of the day"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-refresh" />
+                  </svg>
+                </button>
+              </div>
+              <div id="wordContent" class="word-content" hidden>
+                <div class="word-name">
+                  <p id="word"></p>
+                  <span id="wordType"></span>
+                </div>
+                <p id="definition"></p>
+              </div>
+              <p
+                class="widget-status"
+                id="wordStatus"
+                role="status"
+                aria-live="polite"
+              >
+                A little inspiration is on its way…
+              </p>
+              <div class="word-footer">
+                <span>A fresh word. A wider world.</span
+                ><a
+                  id="wordLink"
+                  href="https://www.wordnik.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Explore on Wordnik<svg class="icon" aria-hidden="true">
+                    <use href="#i-external" /></svg
+                ></a>
+              </div>
+            </section>
+          </div>
+          <aside
+            class="secondary-column"
+            aria-label="Your weather and watchlist"
+          >
+            <section class="panel weather-panel" aria-labelledby="weatherTitle">
+              <div class="section-heading">
+                <div class="section-title">
+                  <span class="section-icon weather-section-icon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-cloud-sun" /></svg
+                  ></span>
+                  <div><h2 id="weatherTitle">Local forecast</h2></div>
+                </div>
+                <div
+                  class="unit-switch"
+                  role="group"
+                  aria-label="Temperature units"
+                >
+                  <button
+                    type="button"
+                    data-weather-unit="fahrenheit"
+                    aria-label="Use Fahrenheit"
+                    aria-pressed="true"
+                  >
+                    °F</button
+                  ><button
+                    type="button"
+                    data-weather-unit="celsius"
+                    aria-label="Use Celsius"
+                    aria-pressed="false"
+                  >
+                    °C
+                  </button>
+                </div>
+              </div>
+              <div class="weather-location">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+                <p id="current-weather">A forecast, wherever you are</p>
+              </div>
+              <div id="weatherDetails" hidden>
+                <div class="weather-scene">
+                  <p class="temperature" id="temp"></p>
+                  <svg
+                    class="weather-icon"
+                    id="weatherIcon"
+                    role="img"
+                    aria-label="Current conditions"
+                  >
+                    <use id="weatherIconUse" href="#i-cloud-sun" />
+                  </svg>
+                </div>
+                <p class="weather-description" id="weatherDescription"></p>
+                <dl class="weather-stats">
+                  <div>
+                    <dt>Feels like</dt>
+                    <dd id="feelsLike"></dd>
+                  </div>
+                  <div>
+                    <dt>High</dt>
+                    <dd id="tempMax"></dd>
+                  </div>
+                  <div>
+                    <dt>Low</dt>
+                    <dd id="tempMin"></dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="weather-empty" id="weatherEmpty">
+                <svg class="weather-icon" aria-hidden="true">
+                  <use href="#i-cloud-sun" />
+                </svg>
+                <p>A little outlook<br />for the day ahead.</p>
+              </div>
+              <form class="weather-search" id="weatherSearch">
+                <label class="sr-only" for="weatherCity"
+                  >City, state or country</label
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-search" /></svg
+                ><input
+                  id="weatherCity"
+                  type="search"
+                  placeholder="Search city, state or country"
+                  maxlength="120"
+                  required
+                  autocomplete="off"
+                /><button
+                  type="submit"
+                  class="search-submit"
+                  aria-label="Search weather"
+                >
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </button>
+              </form>
+              <button class="location-button" id="useMyLocation" type="button">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-locate" /></svg
+                >Use my location
+              </button>
+              <p
+                id="weatherStatus"
+                class="widget-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <p class="weather-credit">
+                Forecast by
+                <a
+                  href="https://open-meteo.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open-Meteo</a
+                >
+                · Locations by
+                <a
+                  href="https://www.geonames.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GeoNames</a
+                >
+              </p>
+            </section>
+            <section
+              class="panel watchlist-panel"
+              aria-labelledby="your-stocks"
+            >
+              <div class="section-heading">
+                <div class="section-title">
+                  <span class="section-icon lavender"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-plus" /></svg
+                  ></span>
+                  <div><h2 id="your-stocks">Your watchlist</h2></div>
+                </div>
+                <span class="count-badge" id="watchlistCount">0 / 3</span>
+              </div>
+              <p class="watchlist-intro">
+                A few stocks worth keeping an eye on.
+              </p>
+              <div class="watch-row" id="watchRow1">
+                <div class="watch-row-heading">
+                  <span class="watch-slot">01</span>
+                  <h3 id="yourStockName1">Add a ticker</h3>
+                  <span class="stock-change" id="yourChange1" hidden></span
+                  ><button
+                    type="button"
+                    class="remove-stock"
+                    data-remove-stock="1"
+                    aria-label="Remove stock 1"
+                    hidden
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" />
+                    </svg>
+                  </button>
+                </div>
+                <form class="ticker-search" id="stockForm1">
+                  <label class="sr-only" for="input1">Stock ticker 1</label
+                  ><input
                     id="input1"
-                  />
-                </p>
-                <p class="control">
-                  <a class="button is-pulled-right m-0 p-1" id="searchButton1"
-                    >🔍</a
-                  >
-                </p>
-              </div>
-              <div class="card mb-4 mt-0 stock-card">
-                <div class="card-content is-flex-wrap-wrap">
-                  <p
-                    class="subtitle is-4 m-0 has-text-white stockName"
-                    id="yourStockName1"
-                  >
-                    Your Stock 1
-                  </p>
-                  <p class="openPrice is-size-6" id="yourOpen1"></p>
-                  <p class="closePrice is-size-6" id="yourClose1"></p>
-                </div>
-              </div>
-              <div class="field is-grouped">
-                <p class="control is-expanded">
-                  <input
-                    class="input"
                     type="text"
-                    placeholder="Enter Ticker 2"
+                    placeholder="e.g. NVDA"
+                    maxlength="12"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                  /><button
+                    id="searchButton1"
+                    type="submit"
+                    aria-label="Track stock 1"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </button>
+                </form>
+                <dl class="watch-prices" id="yourPrices1" hidden>
+                  <div>
+                    <dt>Open</dt>
+                    <dd id="yourOpen1">—</dd>
+                  </div>
+                  <div>
+                    <dt>Close</dt>
+                    <dd id="yourClose1">—</dd>
+                  </div>
+                </dl>
+                <p
+                  class="stock-status"
+                  id="yourStatus1"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <div class="watch-row" id="watchRow2">
+                <div class="watch-row-heading">
+                  <span class="watch-slot">02</span>
+                  <h3 id="yourStockName2">Add a ticker</h3>
+                  <span class="stock-change" id="yourChange2" hidden></span
+                  ><button
+                    type="button"
+                    class="remove-stock"
+                    data-remove-stock="2"
+                    aria-label="Remove stock 2"
+                    hidden
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" />
+                    </svg>
+                  </button>
+                </div>
+                <form class="ticker-search" id="stockForm2">
+                  <label class="sr-only" for="input2">Stock ticker 2</label
+                  ><input
                     id="input2"
-                  />
-                </p>
-                <p class="control">
-                  <a class="button is-pulled-right m-0 p-1" id="searchButton2"
-                    >🔍</a
-                  >
-                </p>
-              </div>
-              <div class="card mb-4 mt-0 stock-card">
-                <div class="card-content is-flex-wrap-wrap">
-                  <p
-                    class="subtitle is-4 m-0 has-text-white stockName"
-                    id="yourStockName2"
-                  >
-                    Your Stock 2
-                  </p>
-                  <p class="openPrice is-size-6" id="yourOpen2"></p>
-                  <p class="closePrice is-size-6" id="yourClose2"></p>
-                </div>
-              </div>
-              <div class="field is-grouped">
-                <p class="control is-expanded">
-                  <input
-                    class="input"
                     type="text"
-                    placeholder="Enter Ticker 3"
+                    placeholder="e.g. GOOGL"
+                    maxlength="12"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                  /><button
+                    id="searchButton2"
+                    type="submit"
+                    aria-label="Track stock 2"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </button>
+                </form>
+                <dl class="watch-prices" id="yourPrices2" hidden>
+                  <div>
+                    <dt>Open</dt>
+                    <dd id="yourOpen2">—</dd>
+                  </div>
+                  <div>
+                    <dt>Close</dt>
+                    <dd id="yourClose2">—</dd>
+                  </div>
+                </dl>
+                <p
+                  class="stock-status"
+                  id="yourStatus2"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <div class="watch-row" id="watchRow3">
+                <div class="watch-row-heading">
+                  <span class="watch-slot">03</span>
+                  <h3 id="yourStockName3">Add a ticker</h3>
+                  <span class="stock-change" id="yourChange3" hidden></span
+                  ><button
+                    type="button"
+                    class="remove-stock"
+                    data-remove-stock="3"
+                    aria-label="Remove stock 3"
+                    hidden
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" />
+                    </svg>
+                  </button>
+                </div>
+                <form class="ticker-search" id="stockForm3">
+                  <label class="sr-only" for="input3">Stock ticker 3</label
+                  ><input
                     id="input3"
-                  />
-                </p>
-                <p class="control">
-                  <a class="button is-pulled-right m-0 p-1" id="searchButton3"
-                    >🔍</a
+                    type="text"
+                    placeholder="e.g. AMZN"
+                    maxlength="12"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                  /><button
+                    id="searchButton3"
+                    type="submit"
+                    aria-label="Track stock 3"
                   >
-                </p>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </button>
+                </form>
+                <dl class="watch-prices" id="yourPrices3" hidden>
+                  <div>
+                    <dt>Open</dt>
+                    <dd id="yourOpen3">—</dd>
+                  </div>
+                  <div>
+                    <dt>Close</dt>
+                    <dd id="yourClose3">—</dd>
+                  </div>
+                </dl>
+                <p
+                  class="stock-status"
+                  id="yourStatus3"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
-              <div class="card mt-0 stock-card">
-                <div class="card-content is-flex-wrap-wrap">
-                  <p
-                    class="subtitle is-4 m-0 has-text-white stockName"
-                    id="yourStockName3"
-                  >
-                    Your Stock 3
-                  </p>
-                  <p class="openPrice is-size-6" id="yourOpen3"></p>
-                  <p class="closePrice is-size-6" id="yourClose3"></p>
-                </div>
-              </div>
+              <p class="section-note watchlist-note">
+                Your tickers are saved on this browser.
+              </p>
+            </section>
+            <div class="sidebar-note">
+              <svg
+                class="sidebar-note-mark"
+                viewBox="0 0 40 40"
+                aria-hidden="true"
+              >
+                <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" />
+              </svg>
+              <p>
+                Less scrolling.<br /><span>A little more perspective.</span>
+              </p>
             </div>
-          </div>
-          <!-- end of left-hand column -->
-
-          <!-- start of right-hand column -->
-          <div class="column right is-8">
-            <!-- two more columns nested in right-hand column -->
-            <div class="columns">
-              <div class="column is-half">
-                <!-- box for "Word of the Day" -->
-                <div class="box">
-                  <h2 class="subtitle is-4" id="word-day">Word of the Day</h2>
-                  <div class="vocabWord">
-                    <div class="card">
-                      <div class="card-content word-day">
-                        <div class="content" id="word"></div>
-                        <div class="content" id="wordType"></div>
-                        <div class="content" id="definition"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="column is-half">
-                <!-- box for "Current Weather for {city name}" -->
-                <div class="box">
-                  <h2 class="subtitle is-4" id="current-weather">
-                    Current Weather
-                  </h2>
-                  <form id="weatherSearch" class="mb-3">
-                    <label for="weatherCity" class="label is-small">City, state or country</label>
-                    <div class="field has-addons">
-                      <div class="control is-expanded">
-                        <input class="input" id="weatherCity" type="search" placeholder="e.g. Portland, Oregon" maxlength="120" required />
-                      </div>
-                      <div class="control">
-                        <button class="button is-info" type="submit">Search</button>
-                      </div>
-                    </div>
-                  </form>
-                  <button id="useMyLocation" class="button is-small mb-3" type="button">Use my location</button>
-                  <p id="weatherStatus" class="widget-status mb-3" role="status" aria-live="polite"></p>
-                  <div class="cityTemp" id="weatherDetails" hidden>
-                    <div class="level is-flex-wrap-wrap mb-4">
-                      <div class="level-item">
-                        <h3 class="m-0 p-0 temp" id="temp"></h3>
-                      </div>
-                      <div class="level-item">
-                        <span
-                          class="weatherIcon"
-                          id="weatherIcon"
-                          role="img"
-                          aria-label="Current conditions"
-                        ></span>
-                      </div>
-                    </div>
-                    <p id="weatherDescription" class="has-text-centered mb-3"></p>
-
-                    <div class="columns is-mobile">
-                      <div class="column is-half pr-1">
-                        <p class="weatherData is-size-6">Feels Like:</p>
-                        <p class="weatherData is-size-6">High:</p>
-                        <p class="weatherData is-size-6">Low:</p>
-                      </div>
-                      <div class="column is-half pl-0">
-                        <p class="is-size-6 m-0" id="feelsLike"></p>
-                        <p class="is-size-6 m-0" id="tempMax"></p>
-                        <p class="is-size-6 m-0" id="tempMin"></p>
-                      </div>
-                    </div>
-                  </div>
-                  <p class="widget-credit mt-3">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Locations by <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>.</p>
-                </div>
-              </div>
-            </div>
-            <!-- nested column ends -->
-
-            <!-- box for "Breaking News" -->
-            <div class="box">
-              <h2 class="subtitle is-4" id="breaking-news">Breaking News</h2>
-              <button id="newsRefresh" class="button is-small mb-3" type="button">Refresh news</button>
-              <p id="newsStatus" class="widget-status mb-3" role="status" aria-live="polite"></p>
-              <div class="columns is-desktop">
-                <div class="column" hidden>
-                  <div class="card news">
-                    <div class="card-image">
-                      <figure class="image is-4by3">
-                        <img
-                          class="news-image"
-                          src="./assets/images/news-placeholder.svg"
-                          alt="Article thumbnail"
-                          id="thumbnail1"
-                        />
-                      </figure>
-                    </div>
-                    <div class="card-content">
-                      <div class="media">
-                        <div class="media-content">
-                          <p class="title is-5 py-2" id="title1"></p>
-                        </div>
-                      </div>
-
-                      <div class="content">
-                        <p class="widget-credit" id="source1"></p>
-                        <a id="articleUrl1" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        <br />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="column" hidden>
-                  <div class="card news">
-                    <div class="card-image">
-                      <figure class="image is-4by3">
-                        <img
-                          class="news-image"
-                          src="./assets/images/news-placeholder.svg"
-                          alt="Article thumbnail"
-                          id="thumbnail2"
-                        />
-                      </figure>
-                    </div>
-                    <div class="card-content">
-                      <div class="media">
-                        <div class="media-content">
-                          <p class="title is-5 py-2" id="title2"></p>
-                        </div>
-                      </div>
-
-                      <div class="content">
-                        <p class="widget-credit" id="source2"></p>
-                        <a id="articleUrl2" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        <br />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="column" hidden>
-                  <div class="card news">
-                    <div class="card-image">
-                      <figure class="image is-4by3">
-                        <img
-                          class="news-image"
-                          src="./assets/images/news-placeholder.svg"
-                          alt="Article thumbnail"
-                          id="thumbnail3"
-                        />
-                      </figure>
-                    </div>
-                    <div class="card-content">
-                      <div class="media">
-                        <div class="media-content">
-                          <p class="title is-5 py-2" id="title3"></p>
-                        </div>
-                      </div>
-                      <div class="content">
-                        <p class="widget-credit" id="source3"></p>
-                        <a id="articleUrl3" target="_blank" rel="noopener noreferrer">Read Article</a>
-                        <br />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
-      </div>
-    </main>
-
-    <div class="address">
-      <footer>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="footer-brand-name">day2day.</span
+          ><span>Your day, in focus.</span>
+        </div>
         <p>
-          <a a class="footer-link" href="https://www.google.com/finance/?hl=en"
-            >Stock Information 📈</a
-          ><a href="https://www.google.com/finance/?hl=en" target="_blank"></a>
+          Made by
+          <a
+            href="https://github.com/AnthonyJohnson101"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Anthony</a
+          >,
+          <a
+            href="https://github.com/Beatriz-Rivard"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Beatriz</a
+          >
+          &amp;
+          <a
+            href="https://github.com/ndallich1"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Nikki</a
+          >
         </p>
-        <div class="name-group">
-          <img src="github.svg" width="16" height="16" />
-          <p>
-            <a class="footer-link" href="https://github.com/ndallich1">Nikki</a
-            ><a href="https://github.com/ndallich1" target="_blank"></a
-            ><i class="fa-brands fa-github"></i>
-          </p>
-          <p>
-            <a class="footer-link" href="https://github.com/AnthonyJohnson101"
-              >Anthony</a
-            ><a href="https://github.com/AnthonyJohnson101" target="_blank"></a
-            ><i class="fa-brands fa-github"></i>
-          </p>
-          <p>
-            <a class="footer-link" href="https://github.com/Beatriz-Rivard"
-              >Beatriz</a
-            ><a href="https://github.com/Beatriz-Rivard" target="_blank"></a
-            ><i class="fa-brands fa-github"></i>
-          </p>
-        </div>
+        <a
+          class="source-link"
+          href="https://github.com/AnthonyJohnson101/recent-events-dashboard"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
+          >View source<svg class="icon" aria-hidden="true">
+            <use href="#i-external" /></svg
+        ></a>
       </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.3/dayjs.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="./assets/dashboard-widgets.js"></script>
-    <script src="./assets/script.js"></script>
+    <p class="sr-only" id="refreshStatus" role="status" aria-live="polite"></p>
   </body>
 </html>
